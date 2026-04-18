@@ -1,0 +1,620 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AVS Pradeep Kumar - DevOps & Cloud Engineer</title>
+<link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=Syne:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --bg: #080c14;
+    --surface: #0d1320;
+    --card: #111827;
+    --border: #1e2d45;
+    --accent: #00d4ff;
+    --accent2: #7c3aed;
+    --accent3: #10b981;
+    --text: #e2e8f0;
+    --muted: #64748b;
+    --mono: 'Space Mono', monospace;
+    --sans: 'Syne', sans-serif;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--sans);
+    overflow-x: hidden;
+  }
+
+  /* Animated grid background */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(0,212,255,0.03) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(0,212,255,0.03) 1px, transparent 1px);
+    background-size: 40px 40px;
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  .glow-orb {
+    position: fixed;
+    border-radius: 50%;
+    filter: blur(120px);
+    pointer-events: none;
+    z-index: 0;
+    animation: drift 8s ease-in-out infinite;
+  }
+  .orb1 { width: 500px; height: 500px; background: rgba(0,212,255,0.06); top: -100px; right: -100px; }
+  .orb2 { width: 400px; height: 400px; background: rgba(124,58,237,0.06); bottom: 100px; left: -100px; animation-delay: -4s; }
+
+  @keyframes drift {
+    0%, 100% { transform: translate(0,0); }
+    50% { transform: translate(30px, 20px); }
+  }
+
+  /* NAV */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    padding: 1rem 2rem;
+    display: flex; justify-content: space-between; align-items: center;
+    background: rgba(8,12,20,0.85);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+  }
+  .nav-logo {
+    font-family: var(--mono);
+    font-size: 0.85rem;
+    color: var(--accent);
+    letter-spacing: 0.05em;
+  }
+  .nav-links { display: flex; gap: 2rem; }
+  .nav-links a {
+    font-family: var(--mono);
+    font-size: 0.75rem;
+    color: var(--muted);
+    text-decoration: none;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--accent); }
+
+  /* SECTIONS */
+  section { position: relative; z-index: 1; }
+
+  /* HERO */
+  #hero {
+    min-height: 100vh;
+    display: flex; align-items: center;
+    padding: 6rem 4rem 4rem;
+    gap: 4rem;
+  }
+  .hero-text { flex: 1; }
+  .hero-badge {
+    display: inline-flex; align-items: center; gap: 0.5rem;
+    background: rgba(0,212,255,0.08);
+    border: 1px solid rgba(0,212,255,0.2);
+    border-radius: 999px;
+    padding: 0.35rem 1rem;
+    font-family: var(--mono);
+    font-size: 0.7rem;
+    color: var(--accent);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    margin-bottom: 2rem;
+    animation: fadeUp 0.6s ease both;
+  }
+  .hero-badge::before {
+    content: '';
+    width: 6px; height: 6px;
+    border-radius: 50%;
+    background: var(--accent3);
+    animation: pulse 2s ease-in-out infinite;
+  }
+  @keyframes pulse { 0%,100%{opacity:1;} 50%{opacity:0.3;} }
+
+  h1 {
+    font-family: var(--sans);
+    font-size: clamp(3rem, 6vw, 5.5rem);
+    font-weight: 800;
+    line-height: 1.05;
+    letter-spacing: -0.02em;
+    animation: fadeUp 0.6s ease 0.1s both;
+  }
+  h1 .highlight {
+    background: linear-gradient(135deg, var(--accent), var(--accent2));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+  .hero-subtitle {
+    font-family: var(--mono);
+    font-size: 0.85rem;
+    color: var(--muted);
+    margin: 1.5rem 0;
+    line-height: 1.8;
+    max-width: 520px;
+    animation: fadeUp 0.6s ease 0.2s both;
+  }
+  .hero-cta {
+    display: flex; gap: 1rem; flex-wrap: wrap;
+    animation: fadeUp 0.6s ease 0.3s both;
+  }
+  .btn {
+    padding: 0.75rem 1.75rem;
+    border-radius: 6px;
+    font-family: var(--mono);
+    font-size: 0.8rem;
+    letter-spacing: 0.05em;
+    cursor: pointer;
+    text-decoration: none;
+    transition: all 0.2s;
+    border: none;
+  }
+  .btn-primary {
+    background: var(--accent);
+    color: #000;
+    font-weight: 700;
+  }
+  .btn-primary:hover { background: #00b8d9; transform: translateY(-2px); box-shadow: 0 8px 24px rgba(0,212,255,0.3); }
+  .btn-ghost {
+    background: transparent;
+    color: var(--text);
+    border: 1px solid var(--border);
+  }
+  .btn-ghost:hover { border-color: var(--accent); color: var(--accent); transform: translateY(-2px); }
+
+  /* Terminal card */
+  .hero-terminal {
+    flex: 0 0 420px;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    overflow: hidden;
+    animation: fadeUp 0.6s ease 0.2s both;
+    box-shadow: 0 24px 64px rgba(0,0,0,0.4);
+  }
+  .terminal-header {
+    display: flex; align-items: center; gap: 0.5rem;
+    padding: 0.75rem 1rem;
+    background: rgba(255,255,255,0.03);
+    border-bottom: 1px solid var(--border);
+  }
+  .dot { width: 10px; height: 10px; border-radius: 50%; }
+  .dot-r { background: #ff5f57; }
+  .dot-y { background: #febc2e; }
+  .dot-g { background: #28c840; }
+  .terminal-title { font-family: var(--mono); font-size: 0.7rem; color: var(--muted); margin-left: auto; }
+  .terminal-body { padding: 1.25rem; font-family: var(--mono); font-size: 0.75rem; line-height: 1.9; }
+  .t-line { display: flex; gap: 0.5rem; }
+  .t-prompt { color: var(--accent3); }
+  .t-cmd { color: var(--text); }
+  .t-out { color: var(--muted); padding-left: 1rem; }
+  .t-key { color: var(--accent); }
+  .t-val { color: #f9a825; }
+  .t-cursor { display: inline-block; width: 8px; height: 14px; background: var(--accent); animation: blink 1s step-end infinite; vertical-align: middle; margin-left: 2px; }
+  @keyframes blink { 50% { opacity: 0; } }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* STATS BAR */
+  .stats-bar {
+    display: flex; gap: 0;
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+    background: var(--surface);
+  }
+  .stat-item {
+    flex: 1; padding: 1.5rem 2rem;
+    border-right: 1px solid var(--border);
+    text-align: center;
+    animation: fadeUp 0.5s ease both;
+  }
+  .stat-item:last-child { border-right: none; }
+  .stat-num {
+    font-family: var(--mono);
+    font-size: 1.8rem;
+    font-weight: 700;
+    color: var(--accent);
+    display: block;
+  }
+  .stat-label { font-size: 0.75rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.1em; }
+
+  /* SKILLS */
+  #skills { padding: 5rem 4rem; }
+  .section-label {
+    font-family: var(--mono);
+    font-size: 0.7rem;
+    color: var(--accent);
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    margin-bottom: 0.75rem;
+  }
+  .section-title {
+    font-size: clamp(1.8rem, 4vw, 3rem);
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    margin-bottom: 3rem;
+  }
+  .skills-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 1.25rem;
+  }
+  .skill-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 1.5rem;
+    transition: all 0.25s;
+    position: relative;
+    overflow: hidden;
+  }
+  .skill-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 2px;
+    background: linear-gradient(90deg, var(--accent), var(--accent2));
+    transform: scaleX(0);
+    transition: transform 0.3s;
+    transform-origin: left;
+  }
+  .skill-card:hover { border-color: rgba(0,212,255,0.3); transform: translateY(-3px); box-shadow: 0 12px 32px rgba(0,0,0,0.3); }
+  .skill-card:hover::before { transform: scaleX(1); }
+  .skill-cat {
+    font-family: var(--mono);
+    font-size: 0.65rem;
+    color: var(--accent);
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    margin-bottom: 0.75rem;
+  }
+  .skill-card h3 { font-size: 1rem; font-weight: 700; margin-bottom: 0.75rem; }
+  .skill-tags { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+  .tag {
+    background: rgba(255,255,255,0.05);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    padding: 0.2rem 0.6rem;
+    font-family: var(--mono);
+    font-size: 0.65rem;
+    color: var(--muted);
+    transition: all 0.2s;
+  }
+  .skill-card:hover .tag { border-color: rgba(0,212,255,0.2); color: var(--text); }
+
+  /* EXPERIENCE */
+  #experience { padding: 5rem 4rem; background: var(--surface); }
+  .exp-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 2rem;
+    max-width: 800px;
+    position: relative;
+    overflow: hidden;
+  }
+  .exp-card::after {
+    content: 'KPIT';
+    position: absolute;
+    right: 2rem; top: 2rem;
+    font-family: var(--mono);
+    font-size: 3rem;
+    font-weight: 700;
+    color: rgba(0,212,255,0.04);
+    letter-spacing: -0.05em;
+  }
+  .exp-header { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 1rem; flex-wrap: wrap; gap: 1rem; }
+  .exp-title { font-size: 1.2rem; font-weight: 700; }
+  .exp-company { color: var(--accent); font-family: var(--mono); font-size: 0.85rem; margin-top: 0.25rem; }
+  .exp-badge {
+    background: rgba(16,185,129,0.1);
+    border: 1px solid rgba(16,185,129,0.3);
+    color: var(--accent3);
+    font-family: var(--mono);
+    font-size: 0.65rem;
+    letter-spacing: 0.1em;
+    padding: 0.3rem 0.8rem;
+    border-radius: 4px;
+    white-space: nowrap;
+  }
+  .exp-list { list-style: none; margin-top: 1rem; }
+  .exp-list li {
+    display: flex; gap: 0.75rem;
+    padding: 0.5rem 0;
+    border-bottom: 1px solid rgba(255,255,255,0.04);
+    font-size: 0.875rem;
+    color: var(--muted);
+    line-height: 1.6;
+  }
+  .exp-list li::before { content: '▸'; color: var(--accent); flex-shrink: 0; margin-top: 0.1rem; }
+
+  /* EDUCATION */
+  #education { padding: 5rem 4rem; }
+  .edu-grid { display: flex; flex-direction: column; gap: 1rem; max-width: 800px; }
+  .edu-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 1.5rem 2rem;
+    display: flex; justify-content: space-between; align-items: center;
+    gap: 1rem; flex-wrap: wrap;
+    transition: all 0.2s;
+  }
+  .edu-card:hover { border-color: rgba(0,212,255,0.25); }
+  .edu-deg { font-size: 0.95rem; font-weight: 700; }
+  .edu-inst { font-family: var(--mono); font-size: 0.75rem; color: var(--accent); margin-top: 0.3rem; }
+  .edu-year { font-family: var(--mono); font-size: 0.7rem; color: var(--muted); white-space: nowrap; }
+
+  /* CERTIFICATIONS */
+  #certifications { padding: 5rem 4rem; background: var(--surface); }
+  .cert-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 1rem; }
+  .cert-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 1.5rem;
+    display: flex; align-items: flex-start; gap: 1rem;
+    transition: all 0.2s;
+  }
+  .cert-card:hover { border-color: rgba(0,212,255,0.25); transform: translateY(-2px); }
+  .cert-icon {
+    width: 36px; height: 36px; border-radius: 8px;
+    background: linear-gradient(135deg, var(--accent), var(--accent2));
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1rem; flex-shrink: 0;
+  }
+  .cert-name { font-size: 0.85rem; font-weight: 600; line-height: 1.4; }
+
+  /* CONTACT */
+  #contact { padding: 5rem 4rem; text-align: center; }
+  .contact-inner { max-width: 600px; margin: 0 auto; }
+  .contact-inner p { color: var(--muted); font-size: 0.95rem; line-height: 1.7; margin: 1rem 0 2.5rem; }
+  .contact-links { display: flex; justify-content: center; gap: 1rem; flex-wrap: wrap; }
+  .contact-link {
+    display: flex; align-items: center; gap: 0.5rem;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 0.75rem 1.5rem;
+    font-family: var(--mono);
+    font-size: 0.75rem;
+    color: var(--text);
+    text-decoration: none;
+    transition: all 0.2s;
+  }
+  .contact-link:hover { border-color: var(--accent); color: var(--accent); transform: translateY(-2px); }
+
+  /* FOOTER */
+  footer {
+    padding: 1.5rem 4rem;
+    border-top: 1px solid var(--border);
+    display: flex; justify-content: space-between; align-items: center;
+    font-family: var(--mono);
+    font-size: 0.65rem;
+    color: var(--muted);
+  }
+</style>
+</head>
+<body>
+
+<div class="glow-orb orb1"></div>
+<div class="glow-orb orb2"></div>
+
+<nav>
+  <div class="nav-logo">~/avspradeep</div>
+  <div class="nav-links">
+    <a href="#skills">Skills</a>
+    <a href="#experience">Experience</a>
+    <a href="#education">Education</a>
+    <a href="#contact">Contact</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-text">
+    <div class="hero-badge">🟢 Open to Opportunities</div>
+    <h1>AVS<br><span class="highlight">Pradeep Kumar</span></h1>
+    <p class="hero-subtitle">
+      Junior DevOps &amp; Cloud Engineer specializing in CI/CD pipelines,<br>
+      cloud platforms (AWS · Azure · GCP), Kubernetes,<br>
+      Terraform, Docker, and infrastructure automation.
+    </p>
+    <div class="hero-cta">
+      <a href="mailto:uec19326@rmd.ac.in" class="btn btn-primary">Get In Touch</a>
+      <a href="https://www.linkedin.com/in/avspradeepkumar" target="_blank" class="btn btn-ghost">LinkedIn ↗</a>
+    </div>
+  </div>
+
+  <div class="hero-terminal">
+    <div class="terminal-header">
+      <div class="dot dot-r"></div>
+      <div class="dot dot-y"></div>
+      <div class="dot dot-g"></div>
+      <div class="terminal-title">pradeep@devops ~ bash</div>
+    </div>
+    <div class="terminal-body">
+      <div class="t-line"><span class="t-prompt">$</span><span class="t-cmd">cat profile.json</span></div>
+      <div class="t-line"><span class="t-out">{</span></div>
+      <div class="t-line"><span class="t-out">&nbsp;&nbsp;<span class="t-key">"name"</span>: <span class="t-val">"AVS Pradeep Kumar"</span>,</span></div>
+      <div class="t-line"><span class="t-out">&nbsp;&nbsp;<span class="t-key">"role"</span>: <span class="t-val">"DevOps & Cloud Engineer"</span>,</span></div>
+      <div class="t-line"><span class="t-out">&nbsp;&nbsp;<span class="t-key">"cloud"</span>: [<span class="t-val">"AWS"</span>,<span class="t-val">"Azure"</span>,<span class="t-val">"GCP"</span>],</span></div>
+      <div class="t-line"><span class="t-out">&nbsp;&nbsp;<span class="t-key">"iac"</span>: [<span class="t-val">"Terraform"</span>,<span class="t-val">"Ansible"</span>],</span></div>
+      <div class="t-line"><span class="t-out">&nbsp;&nbsp;<span class="t-key">"containers"</span>: [<span class="t-val">"Docker"</span>,<span class="t-val">"Kubernetes"</span>],</span></div>
+      <div class="t-line"><span class="t-out">&nbsp;&nbsp;<span class="t-key">"location"</span>: <span class="t-val">"Chennai, India"</span></span></div>
+      <div class="t-line"><span class="t-out">}</span></div>
+      <div class="t-line" style="margin-top:0.5rem"><span class="t-prompt">$</span><span class="t-cmd"> </span><span class="t-cursor"></span></div>
+    </div>
+  </div>
+</section>
+
+<!-- STATS -->
+<div class="stats-bar">
+  <div class="stat-item"><span class="stat-num">3+</span><span class="stat-label">Cloud Platforms</span></div>
+  <div class="stat-item"><span class="stat-num">10+</span><span class="stat-label">DevOps Tools</span></div>
+  <div class="stat-item"><span class="stat-num">4</span><span class="stat-label">Certifications</span></div>
+  <div class="stat-item"><span class="stat-num">BE</span><span class="stat-label">Engineering Grad</span></div>
+</div>
+
+<!-- SKILLS -->
+<section id="skills">
+  <div class="section-label">// 01 — Technical Stack</div>
+  <div class="section-title">Skills & Tools</div>
+  <div class="skills-grid">
+    <div class="skill-card">
+      <div class="skill-cat">Cloud Platforms</div>
+      <h3>Cloud Infrastructure</h3>
+      <div class="skill-tags">
+        <span class="tag">AWS</span><span class="tag">Azure</span><span class="tag">GCP</span>
+        <span class="tag">Azure DevOps</span><span class="tag">EC2</span><span class="tag">S3</span>
+      </div>
+    </div>
+    <div class="skill-card">
+      <div class="skill-cat">Containers & Orchestration</div>
+      <h3>Containerization</h3>
+      <div class="skill-tags">
+        <span class="tag">Docker</span><span class="tag">Kubernetes</span><span class="tag">Helm</span>
+        <span class="tag">Container Registry</span>
+      </div>
+    </div>
+    <div class="skill-card">
+      <div class="skill-cat">CI/CD Pipelines</div>
+      <h3>DevOps Automation</h3>
+      <div class="skill-tags">
+        <span class="tag">Jenkins</span><span class="tag">GitHub Actions</span><span class="tag">GitLab CI</span>
+        <span class="tag">ArgoCD</span>
+      </div>
+    </div>
+    <div class="skill-card">
+      <div class="skill-cat">Infrastructure as Code</div>
+      <h3>IaC & Config Mgmt</h3>
+      <div class="skill-tags">
+        <span class="tag">Terraform</span><span class="tag">Ansible</span><span class="tag">CloudFormation</span>
+      </div>
+    </div>
+    <div class="skill-card">
+      <div class="skill-cat">Systems & Version Control</div>
+      <h3>Core Engineering</h3>
+      <div class="skill-tags">
+        <span class="tag">Linux</span><span class="tag">Git</span><span class="tag">GitHub</span>
+        <span class="tag">Bash Scripting</span><span class="tag">Python</span>
+      </div>
+    </div>
+    <div class="skill-card">
+      <div class="skill-cat">Monitoring & Observability</div>
+      <h3>Monitoring Stack</h3>
+      <div class="skill-tags">
+        <span class="tag">Prometheus</span><span class="tag">Grafana</span><span class="tag">ELK Stack</span>
+        <span class="tag">CloudWatch</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section id="experience">
+  <div class="section-label">// 02 — Work History</div>
+  <div class="section-title">Experience</div>
+  <div class="exp-card">
+    <div class="exp-header">
+      <div>
+        <div class="exp-title">Trainee Intern</div>
+        <div class="exp-company">KPIT Technologies · Bengaluru</div>
+      </div>
+      <div class="exp-badge">Jan 2023 — Mar 2023</div>
+    </div>
+    <ul class="exp-list">
+      <li>Gained hands-on exposure to AUTOSAR architecture and automotive software fundamentals</li>
+      <li>Supported software development, testing, and integration within Agile engineering teams</li>
+      <li>Learned industry development workflows, sprint planning, and collaborative engineering practices</li>
+    </ul>
+  </div>
+</section>
+
+<!-- EDUCATION -->
+<section id="education">
+  <div class="section-label">// 03 — Academic Background</div>
+  <div class="section-title">Education</div>
+  <div class="edu-grid">
+    <div class="edu-card">
+      <div>
+        <div class="edu-deg">Bachelor of Engineering (EEE)</div>
+        <div class="edu-inst">R.M.D Engineering College</div>
+      </div>
+      <div class="edu-year">2019 – 2023</div>
+    </div>
+    <div class="edu-card">
+      <div>
+        <div class="edu-deg">Higher Secondary Certificate (12th)</div>
+        <div class="edu-inst">Narayana Junior College, Kadapa</div>
+      </div>
+      <div class="edu-year">2017 – 2019</div>
+    </div>
+    <div class="edu-card">
+      <div>
+        <div class="edu-deg">Secondary School Certificate (10th)</div>
+        <div class="edu-inst">Nagarjuna English Medium High School, Kadapa</div>
+      </div>
+      <div class="edu-year">2017</div>
+    </div>
+  </div>
+</section>
+
+<!-- CERTIFICATIONS -->
+<section id="certifications">
+  <div class="section-label">// 04 — Credentials</div>
+  <div class="section-title">Certifications</div>
+  <div class="cert-grid">
+    <div class="cert-card">
+      <div class="cert-icon">🌐</div>
+      <div class="cert-name">CCNAv7: Introduction to Networks</div>
+    </div>
+    <div class="cert-card">
+      <div class="cert-icon">☁️</div>
+      <div class="cert-name">AWS Cloud Quest: Cloud Practitioner</div>
+    </div>
+    <div class="cert-card">
+      <div class="cert-icon">🇬🇧</div>
+      <div class="cert-name">English Language Certification</div>
+    </div>
+    <div class="cert-card">
+      <div class="cert-icon">📋</div>
+      <div class="cert-name">Project Experience Certificate</div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="contact-inner">
+    <div class="section-label">// 05 — Let's Connect</div>
+    <div class="section-title">Open to Opportunities</div>
+    <p>I'm actively seeking DevOps / Cloud Engineer roles where I can contribute to scalable, modern engineering environments. Let's build something great together.</p>
+    <div class="contact-links">
+      <a href="mailto:uec19326@rmd.ac.in" class="contact-link">📧 uec19326@rmd.ac.in</a>
+      <a href="tel:6300190236" class="contact-link">📱 6300190236</a>
+      <a href="https://www.linkedin.com/in/avspradeepkumar" target="_blank" class="contact-link">🔗 LinkedIn</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <span>© 2026 AVS Pradeep Kumar</span>
+  <span>Built with ❤️ · Chennai, Tamil Nadu</span>
+</footer>
+
+</body>
+</html>
